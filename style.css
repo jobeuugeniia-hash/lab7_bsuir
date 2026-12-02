@@ -1,0 +1,208 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+:root {
+    --primary-color: #1E3A8A;    
+    --secondary-color: #3B82F6;  
+    --accent-color: #F59E0B;     
+    --bg-light: #F8FAFC;         
+    --text-dark: #1E293B;       
+    --text-muted: #475569;       
+    --white: #FFFFFF;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.header {
+    background-color: var(--white);
+    padding: 25px 0;
+    text-align: center;
+    border-bottom: 2px solid #E2E8F0;
+}
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+.logo i {
+    color: var(--accent-color);
+}
+.navbar {
+    background-color: var(--primary-color);
+}
+.nav-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+.nav-list li {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+.nav-list li:last-child {
+    border-right: none;
+}
+.nav-list a {
+    display: block;
+    padding: 15px 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.nav-list a:hover {
+    background-color: var(--secondary-color);
+}
+.about-section {
+    padding: 50px 0;
+    background-color: var(--white);
+}
+.about-grid {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+.about-image {
+    flex: 1;
+}
+.image-placeholder {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    height: 240px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+}
+.image-placeholder i {
+    font-size: 64px;
+    color: var(--accent-color);
+}
+.about-text {
+    flex: 1.4;
+}
+.about-text h1 {
+    font-size: 26px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+.banner-section {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+    padding: 25px 0;
+    text-align: center;
+    border-top: 3px solid #D97706;
+    border-bottom: 3px solid #D97706;
+}
+.banner-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+}g
+.features-section {
+    padding: 50px 0;
+}
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.card {
+    background-color: var(--white);
+    padding: 30px 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background-color: #EFF6FF;
+    color: var(--primary-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+.card p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 25px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-content p {
+    margin-bottom: 6px;
+}
+
+.copyright {
+    opacity: 0.8;
+    font-size: 13px;
+}
+
+/* Пункт 7: Адаптивная верстка под планшеты и смартфоны */
+@media (max-width: 768px) {
+    .about-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-list {
+        flex-direction: column;
+    }
+
+    .nav-list li {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .about-text h1 {
+        font-size: 22px;
+    }
+}

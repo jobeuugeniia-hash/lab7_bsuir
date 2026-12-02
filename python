@@ -1,0 +1,39 @@
+# 1. Считываем размеры таблицы n (строки) и m (столбцы)
+n, m = map(int, input().split())
+
+# 2. Считываем саму таблицу высот
+grid = []
+for _ in range(n):
+    row = list(map(int, input().split()))
+    grid.append(row)
+
+# 3. Список сдвигов к 4 соседям: вверх, вниз, влево, вправо
+directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+# 4. Счётчик аномальных клеток
+count = 0
+
+# 5. Перебираем каждую клетку таблицы
+for i in range(n):
+    for j in range(m):
+        val = grid[i][j]
+        is_anomaly = True
+
+        # 6. Проверяем каждого из 4 соседей
+        for di, dj in directions:
+            ni = i + di
+            nj = j + dj
+
+            # 7. Проверяем, существует ли такой сосед (не вышли ли за границы)
+            if 0 <= ni < n and 0 <= nj < m:
+                # 8. Если сосед выше или равен нам — мы НЕ пик
+                if val <= grid[ni][nj]:
+                    is_anomaly = False
+                    break
+
+        # 9. Если проверка прошла успешно, увеличиваем счётчик
+        if is_anomaly:
+            count += 1
+
+# 10. Выводим результат
+print(count)
